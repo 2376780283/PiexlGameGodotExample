@@ -1,0 +1,75 @@
+"""One-time control patch; backups preserve the pre-patch files."""
+from pathlib import Path
+import shutil
+
+ROOT = Path('/storage/emulated/0/IsGodotServalGame')
+FILES = ['src/actors/player/scripts/player.gd', 'src/actors/player/camera/camera_rig.gd', 'src/actors/player/camera/camera_rig.tscn', 'src/ui/controls/joystick/scripts/joystick.gd']
+for name in FILES:
+    backup = ROOT / '.backup/player_controls_fix' / name
+    backup.parent.mkdir(parents=True, exist_ok=True)
+    if not backup.exists():
+        shutil.copy2(ROOT / name, backup)
+
+def edit(name, old, new):
+    path = ROOT / name
+    text = path.read_text()
+    assert old in text, (name, old)
+    path.write_text(text.replace(old, new))
+
+p = FILES[0]
+edit(p, 'UpperBody43/AllHead/MHead', 'UpperBody43/AllHead')
+edit(p, 'Input.get_vector("move_right", "move_left", "move_backward", "move_forward")', 'Input.get_vector("move_left", "move_right", "move_forward", "move_backward")')
+edit(p, '(-right * input_dir.x + forward * input_dir.y).normalized()', '(right * input_dir.x - forward * input_dir.y).limit_length(1.0)')
+edit(p, 'mesh.rotation.y = camera_rig.rotation.y', 'mesh.rotation.y = camera_rig.rotation.y + PI')
+edit(FILES[2], 'transform = Transform3D(-1, -7.6194e-09, 8.70901e-08, 0, 0.996195, 0.0871557, -8.74228e-08, 0.0871557, -0.996195, 0, 1.5, 0)', 'rotation = Vector3(-0.087266, 0, 0)')
+p = FILES[3]
+edit(p, 'func _input(event: InputEvent):', '''# Shared with the camera so touch ownership does not depend on input order.
+func is_in_activation_area(point: Vector2) -> bool:
+	var viewport_size := get_viewport_rect().size
+	return point.x < viewport_size.x / 3.5 and point.y >= viewport_size.y * 0.4
+
+func _input(event: InputEvent):''')
+text = (ROOT / p).read_text()
+start = text.index('\t\t\tvar viewport_size =')
+end = text.index('\n\t\t\t\tvisible = true', start)
+text = text[:start] + '''			var pause_menu := get_tree().current_scene.get_node_or_null("PauseMenu")
+			if pause_menu and pause_menu.blocks_touch(event.position):
+				return
+			var hud := get_parent().get_node_or_null("Hud")
+			if hud and hud.is_touch_over_button(event.position):
+				return
+			if active_touch_index == -1 and is_in_activation_area(event.position):''' + text[end:]
+(ROOT / p).write_text(text)
+p = FILES[1]
+edit(p, 'Vector2(-1.2, 1.9)', 'Vector2(-1.2, 1.45)')
+edit(p, 'forward_offset_1p := -0.30', 'forward_offset_1p := 0.12')
+edit(p, '\ttarget_spring_length = spring_arm.spring_length', '''	target_spring_length = spring_arm.spring_length
+	if player:
+		spring_arm.add_excluded_object(player.get_rid())
+		current_height = height_3p
+		global_position = player.global_position + Vector3.UP * current_height
+	_apply_camera_mode(target_spring_length <= 0.2)''')
+edit(p, '''	is_first_person = fp
+	target_spring_length = 0.0 if fp else 3.5
+	if player and player.has_method("update_mesh_visibility"):''', '''	target_spring_length = 0.0 if fp else 3.5
+	_apply_camera_mode(fp)
+
+func _apply_camera_mode(fp: bool) -> void:
+	is_first_person = fp
+	if fp:
+		spring_arm.spring_length = 0.0
+	if player and player.has_method("update_mesh_visibility"):''')
+edit(p, 'Vector3(-sin(target_y_rot), 0, -cos(target_y_rot))', 'Vector3(-sin(rotation.y), 0, -cos(rotation.y))')
+edit(p, 'if !is_first_person and spring_arm.spring_length < 0.2: \n\t\tset_camera_mode(true)', 'if !is_first_person and target_spring_length <= 0.2 and spring_arm.spring_length < 0.2:\n\t\t_apply_camera_mode(true)')
+edit(p, '\t\tset_camera_mode(false)', '\t\t_apply_camera_mode(false)')
+edit(p, '\t\t\ttouch_points[event.index] = event.position', '''			if is_instance_valid(player):
+				var joystick = player.joystick
+				if event.index == joystick.active_touch_index or joystick.is_in_activation_area(event.position):
+					return
+			touch_points[event.index] = event.position''')
+edit(p, 'if event.index == rotation_touch_index:\n\t\t\ttarget_y_rot', 'if event.index == rotation_touch_index and zoom_touch_indices.size() < 2:\n\t\t\ttarget_y_rot')
+edit(p, '''		zoom_touch_indices = [k[0], k[1]]
+		last_pinch_distance = touch_points[k[0]].distance_to(touch_points[k[1]])''', '''		if zoom_touch_indices.size() != 2 or not touch_points.has(zoom_touch_indices[0]) or not touch_points.has(zoom_touch_indices[1]):
+			zoom_touch_indices = [k[0], k[1]]
+			last_pinch_distance = touch_points[k[0]].distance_to(touch_points[k[1]])''')
+print('Updated four control files; originals in .backup/player_controls_fix')

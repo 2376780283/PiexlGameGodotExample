@@ -1,0 +1,33 @@
+[gd_scene load_steps=4 format=3 uid="uid://xsng3f52p1fj"]
+
+[ext_resource type="Script" uid="uid://n7wbvuip1yp5" path="res://src/ui/controls/joystick/scripts/joystick.gd" id="1_afn7c"]
+[ext_resource type="Texture2D" path="res://src/ui/controls/joystick/textures/material_base.svg" id="2_iv86l"]
+[ext_resource type="Texture2D" path="res://src/ui/controls/joystick/textures/material_handle.svg" id="3_shpt0"]
+
+[node name="Joystick" type="Control"]
+layout_mode = 3
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_right = 324.0
+grow_vertical = 2
+script = ExtResource("1_afn7c")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -128.0
+offset_right = 128.0
+grow_vertical = 0
+texture = ExtResource("2_iv86l")
+
+[node name="Handle" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -64.0
+offset_right = 64.0
+grow_vertical = 0
+texture = ExtResource("3_shpt0")

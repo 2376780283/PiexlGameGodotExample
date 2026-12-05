@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dxnm25mcoa5et"]
+
+[ext_resource type="Script" uid="uid://dcltjyg0dnoqc" path="res://world/monster/monsterA.gd" id="1_t5pfl"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_t5pfl"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ocxyf"]
+
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=921471426]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.92244565, 0)
+script = ExtResource("1_t5pfl")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=925036896]
+
+[node name="RayCast3D" type="RayCast3D" parent="." unique_id=222526846]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0906022, 0)
+
+[node name="Timer" type="Timer" parent="." unique_id=629397229]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=52529486]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5890825, 0)
+shape = SubResource("SphereShape3D_t5pfl")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CollisionShape3D" unique_id=1925888604]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4371071, 0)
+mesh = SubResource("CapsuleMesh_ocxyf")

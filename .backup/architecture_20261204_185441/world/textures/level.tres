@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://bepp8lbc258hn"]
+
+[ext_resource type="Texture2D" uid="uid://de0xxu0h33qym" path="res://world/textures/DarkPrototypeTexture.png" id="1_o303r"]
+
+[resource]
+diffuse_mode = 3
+specular_mode = 1
+albedo_texture = ExtResource("1_o303r")
+uv1_scale = Vector3(1.2, 1.2, 1.2)
+uv1_triplanar = true
+uv1_world_triplanar = true

@@ -1,0 +1,216 @@
+[gd_scene format=3 uid="uid://tqv88jg5rp40"]
+
+[ext_resource type="Script" uid="uid://guw626xvn1o8" path="res://src/levels/main/level.gd" id="1_jjmkw"]
+[ext_resource type="PackedScene" uid="uid://btfkqeecfar0e" path="res://src/ui/transitions/transition_manager.tscn" id="2_oh72w"]
+[ext_resource type="PackedScene" uid="uid://nyly86teimwq" path="res://src/actors/player/camera/camera_rig.tscn" id="2_s5sgh"]
+[ext_resource type="Texture2D" uid="uid://66e0is2hqdkv" path="res://assets/environment/sky/SkyProfile.png" id="3_paclj"]
+[ext_resource type="PackedScene" uid="uid://48srbxaxsbhf" path="res://src/actors/player/player.tscn" id="3_ype84"]
+[ext_resource type="Material" uid="uid://bepp8lbc258hn" path="res://assets/environment/level.tres" id="6_oh72w"]
+[ext_resource type="Script" uid="uid://dcltjyg0dnoqc" path="res://src/actors/monsters/patrol_monster.gd" id="7_3vqyw"]
+[ext_resource type="Script" uid="uid://8gj651xulf1u" path="res://src/interactions/interactable.gd" id="7_paclj"]
+[ext_resource type="Script" uid="uid://dueistlvcmany" path="res://src/actors/monsters/search_monster.gd" id="9_nnagh"]
+[ext_resource type="FontFile" uid="uid://cg5hjs7dtu3v1" path="res://assets/fonts/stratum2bold.ttf" id="10_ehy2a"]
+[ext_resource type="PackedScene" uid="uid://bao0ucik5eqtl" path="res://example/boujie_water_shader/water_shader_examples.tscn" id="11_nnagh"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_aohy4"]
+panorama = ExtResource("3_paclj")
+energy_multiplier = 1.29
+
+[sub_resource type="Sky" id="Sky_iu21s"]
+sky_material = SubResource("PanoramaSkyMaterial_aohy4")
+
+[sub_resource type="Environment" id="Environment_3vqyw"]
+background_mode = 2
+sky = SubResource("Sky_iu21s")
+sky_custom_fov = 97.2
+ssr_enabled = true
+ssao_enabled = true
+ssil_enabled = true
+sdfgi_enabled = true
+glow_enabled = true
+fog_light_energy = 1.2
+fog_sun_scatter = 4.03
+fog_density = 0.017
+fog_sky_affect = 0.003
+fog_height = 7.09
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_nnagh"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_iu21s"]
+vertices = PackedVector3Array(1.1768799, -0.40138185, 3.7626057, 1.4268799, -0.40138185, 3.7626057, 1.4268799, -0.40138185, 2.2626057, 0.9268799, -0.40138185, 2.0126057, -1704.0731, -0.40138185, 14.012606, -1.0731201, -0.40138185, 5.2626057, -1.0731201, -0.40138185, 2.2626057, 1.9268799, -0.40138185, 2.0126057, 1.9268799, -0.40138185, -14.737394, 0.17687988, -0.40138185, 14.012606, 0.17687988, -0.40138185, 5.5126057, -1704.0731, -0.40138185, -14.737394, 1.6768799, -0.40138185, 4.7626057, 1.1768799, -0.40138185, 5.2626057, 3.17688, -0.40138185, 2.0126057, 3.67688, -0.40138185, 2.5126057, 1703.9269, -0.40138185, 14.012606, 1703.9269, -0.40138185, -14.737394, 3.17688, -0.40138185, 4.7626057, 3.67688, -0.40138185, 4.0126057)
+polygons = [PackedInt32Array(1, 0, 2), PackedInt32Array(2, 0, 3), PackedInt32Array(6, 5, 4), PackedInt32Array(2, 3, 7), PackedInt32Array(7, 3, 8), PackedInt32Array(10, 9, 5), PackedInt32Array(5, 9, 4), PackedInt32Array(3, 6, 8), PackedInt32Array(8, 6, 11), PackedInt32Array(11, 6, 4), PackedInt32Array(1, 12, 0), PackedInt32Array(0, 12, 13), PackedInt32Array(14, 8, 15), PackedInt32Array(15, 8, 17), PackedInt32Array(15, 17, 16), PackedInt32Array(12, 18, 13), PackedInt32Array(13, 18, 9), PackedInt32Array(9, 10, 13), PackedInt32Array(16, 19, 15), PackedInt32Array(18, 19, 9), PackedInt32Array(9, 19, 16), PackedInt32Array(14, 7, 8)]
+
+[sub_resource type="BoxMesh" id="BoxMesh_paclj"]
+lightmap_size_hint = Vector2i(14, 21)
+material = ExtResource("6_oh72w")
+size = Vector3(200, 1, 1)
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_oh72w"]
+data = PackedVector3Array(-100, 0.5, 0.5, 100, 0.5, 0.5, -100, -0.5, 0.5, 100, 0.5, 0.5, 100, -0.5, 0.5, -100, -0.5, 0.5, 100, 0.5, -0.5, -100, 0.5, -0.5, 100, -0.5, -0.5, -100, 0.5, -0.5, -100, -0.5, -0.5, 100, -0.5, -0.5, 100, 0.5, 0.5, 100, 0.5, -0.5, 100, -0.5, 0.5, 100, 0.5, -0.5, 100, -0.5, -0.5, 100, -0.5, 0.5, -100, 0.5, -0.5, -100, 0.5, 0.5, -100, -0.5, -0.5, -100, 0.5, 0.5, -100, -0.5, 0.5, -100, -0.5, -0.5, 100, 0.5, 0.5, -100, 0.5, 0.5, 100, 0.5, -0.5, -100, 0.5, 0.5, -100, 0.5, -0.5, 100, 0.5, -0.5, -100, -0.5, 0.5, 100, -0.5, 0.5, -100, -0.5, -0.5, 100, -0.5, 0.5, 100, -0.5, -0.5, -100, -0.5, -0.5)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_paclj"]
+
+[sub_resource type="TextMesh" id="TextMesh_nnagh"]
+text = "Yeah use me"
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_40sfq"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_i3ej2"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_aohy4"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_iu21s"]
+height = 0.93
+
+[sub_resource type="TextMesh" id="TextMesh_40sfq"]
+text = "Hey bro Im gay"
+font = ExtResource("10_ehy2a")
+
+[node name="Level" type="Node" unique_id=2071400430]
+script = ExtResource("1_jjmkw")
+
+[node name="TransitionManager" parent="." unique_id=1262759492 instance=ExtResource("2_oh72w")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=994150622]
+environment = SubResource("Environment_3vqyw")
+camera_attributes = SubResource("CameraAttributesPractical_nnagh")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=257191739]
+transform = Transform3D(0.43315727, -0.26079375, 0.86276406, -0.03088975, 0.9523666, 0.3033869, -0.900789, -0.15806484, 0.40446848, -3.1691885, 5.927275, -1.3775585)
+light_energy = 1.5
+shadow_enabled = true
+
+[node name="CameraRig" parent="." unique_id=1835816903 node_paths=PackedStringArray("player") instance=ExtResource("2_s5sgh")]
+transform = Transform3D(0.999999, 0, 0.0014137162, 0, 1, 0, -0.0014137162, 0, 0.999999, 0, 1.1123095, 0.22136489)
+player = NodePath("../Player")
+
+[node name="SpringArm3D" parent="CameraRig" index="0"]
+transform = Transform3D(-1, -7.6194e-09, 8.70901e-08, 0, 0.996195, 0.0871557, -8.74228e-08, 0.0871557, -0.996195, 0, 0, 0)
+spring_length = 0.0
+
+[node name="Camera3D" parent="CameraRig/SpringArm3D" index="0"]
+fov = 100.2
+far = 2000.0
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=772485250]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.5814552, 0)
+navigation_mesh = SubResource("NavigationMesh_iu21s")
+
+[node name="World" type="Node3D" parent="NavigationRegion3D" unique_id=892129045]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D/World" unique_id=520189404]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/World/StaticBody3D" unique_id=1867767068]
+transform = Transform3D(17.045376, 0, 0, 0, 0.45354176, 0, 0, 0, 28.893597, -0.035507202, -0.9402819, -0.79059577)
+mesh = SubResource("BoxMesh_paclj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/World/StaticBody3D" unique_id=1751450692]
+transform = Transform3D(17.045376, 0, 0, 0, 0.45354176, 0, 0, 0, 28.893597, 0, -0.94943666, 0)
+shape = SubResource("ConcavePolygonShape3D_oh72w")
+
+[node name="inputtest" type="Node3D" parent="NavigationRegion3D/World" unique_id=277479126]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4674094, 0.82288253, 3.6994581)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D/World/inputtest" unique_id=857570243]
+transform = Transform3D(1, 0, 0, 0, 0.8284418, 0.56007516, 0, -0.56007516, 0.8284418, 0, -1.4823968, 0)
+script = ExtResource("7_paclj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/World/inputtest/StaticBody3D" unique_id=519956435]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14076042, 0)
+shape = SubResource("CylinderShape3D_paclj")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/World/inputtest/StaticBody3D/CollisionShape3D" unique_id=1651662368]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.97566444, 0)
+mesh = SubResource("TextMesh_nnagh")
+
+[node name="duck_func" type="Node3D" parent="NavigationRegion3D/World" unique_id=1068377414]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.9627852)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D/World/duck_func" unique_id=236724777]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.301408)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/World/duck_func/StaticBody3D" unique_id=1552404529]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01590681)
+shape = SubResource("BoxShape3D_40sfq")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/World/duck_func/StaticBody3D/CollisionShape3D" unique_id=1493990100]
+mesh = SubResource("BoxMesh_i3ej2")
+
+[node name="duck_func2" type="Node3D" parent="NavigationRegion3D/World" unique_id=1529364654]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0268569, 0.94248307)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D/World/duck_func2" unique_id=789848401]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.301408)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/World/duck_func2/StaticBody3D" unique_id=1633281032]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01590681)
+shape = SubResource("BoxShape3D_40sfq")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="NavigationRegion3D/World/duck_func2/StaticBody3D/CollisionShape3D" unique_id=1989242188]
+mesh = SubResource("BoxMesh_i3ej2")
+
+[node name="monsterA" type="CharacterBody3D" parent="." unique_id=1089453034]
+transform = Transform3D(-0.99995387, 0, -0.009599119, 0, 1, 0, 0.009599119, 0, -0.99995387, -0.058948275, 0.37774456, -3.3786685)
+script = ExtResource("7_3vqyw")
+player_path = NodePath("../Player")
+walk_speed = 1.7
+chase_speed = 2.04
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="monsterA" unique_id=1437974998]
+
+[node name="EyeRay" type="RayCast3D" parent="monsterA" unique_id=1949575291]
+transform = Transform3D(-0.9996996, 0.024328247, -0.0030561239, 0.00083732605, -0.09069508, -0.99587846, -0.024505144, -0.9955817, 0.09064742, 0, 0.60913414, 0.22839794)
+target_position = Vector3(0, 1.61, 0)
+collision_mask = 3
+hit_from_inside = true
+
+[node name="Timer" type="Timer" parent="monsterA" unique_id=1632208363]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="monsterA" unique_id=24135982]
+shape = SubResource("CylinderShape3D_aohy4")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="monsterA/CollisionShape3D" unique_id=1666096317]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5360801, 0)
+mesh = SubResource("CylinderMesh_iu21s")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="monsterA/CollisionShape3D" unique_id=6153827]
+transform = Transform3D(-0.98685014, 0, 0.16163814, 0, 1, 0, -0.16163814, 0, -0.98685014, 0, 0.42893958, 0)
+mesh = SubResource("TextMesh_40sfq")
+
+[node name="monsterB" type="CharacterBody3D" parent="." unique_id=1331197735]
+transform = Transform3D(-0.99995387, 0, -0.009599119, 0, 1, 0, 0.009599119, 0, -0.99995387, -0.07072519, 0.73623073, -4.605486)
+script = ExtResource("9_nnagh")
+player_path = NodePath("../Player")
+walk_speed = 0.527
+chase_speed = 1.552
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="monsterB" unique_id=76782387]
+
+[node name="EyeRay" type="RayCast3D" parent="monsterB" unique_id=93856276]
+transform = Transform3D(1, 0, 0, 0, 0.03414938, 0.9994168, 0, -0.9994168, 0.03414938, 0, 0.60913414, 0.22839794)
+target_position = Vector3(0, 1.61, 0)
+collision_mask = 3
+hit_from_inside = true
+
+[node name="Timer" type="Timer" parent="monsterB" unique_id=691468594]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="monsterB" unique_id=887389381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.42869425, 0)
+shape = SubResource("CylinderShape3D_aohy4")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="monsterB/CollisionShape3D" unique_id=438103231]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.51492316, 0)
+mesh = SubResource("CylinderMesh_iu21s")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="monsterB/CollisionShape3D" unique_id=1212964701]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.94210625, 0)
+mesh = SubResource("TextMesh_40sfq")
+
+[node name="Player" parent="." unique_id=774753928 instance=ExtResource("3_ype84")]
+
+[node name="WaterShaderExamples" parent="." unique_id=1581247778 instance=ExtResource("11_nnagh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -7.614876, 0)
+visible = false
+
+[editable path="TransitionManager"]
+[editable path="CameraRig"]

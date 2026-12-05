@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cra72eilyf3m6"]
+
+[ext_resource type="Script" uid="uid://btypd3p4d788q" path="res://src/core/scene_loader/scene_loader.gd" id="1_hke03"]
+
+[node name="SceneLoader" type="CanvasLayer"]
+layer = 100
+script = ExtResource("1_hke03")

@@ -1,0 +1,68 @@
+"""Read-only geometric route check; not a Godot physics or play test."""
+from pathlib import Path
+import math
+import re
+
+ROOT = Path(__file__).resolve().parents[1]
+
+def vector(text, key, default=(0, 0, 0)):
+    match = re.search(r'^' + key + r' = Vector3\(([^)]+)\)', text, re.M)
+    return tuple(map(float, match[1].split(','))) if match else default
+
+def check():
+    text = (ROOT / 'src/levels/atrium/level.tscn').read_text()
+    sections = re.split(r'(?=^\[)', text, flags=re.M)
+    shapes, bodies, solids = {}, {}, []
+    paths = {'.'}
+    for section in sections:
+        shape = re.match(r'\[sub_resource type="BoxShape3D" id="([^"]+)"', section)
+        if shape:
+            shapes[shape[1]] = vector(section, 'size')
+        header = re.match(r'\[node name="([^"]+)"([^\n]*)', section)
+        if not header:
+            continue
+        name, tail = header.groups()
+        parent = re.search(r'parent="([^"]+)"', tail)
+        if not parent:
+            continue
+        parent = parent[1]
+        assert parent in paths, parent
+        path = name if parent == '.' else parent + '/' + name
+        assert path not in paths, path
+        paths.add(path)
+        if 'type="StaticBody3D"' in tail:
+            bodies[path] = (vector(section, 'position'), vector(section, 'rotation'))
+        if 'type="CollisionShape3D"' in tail and parent in bodies:
+            sid = re.search(r'shape = SubResource\("([^"]+)"\)', section)
+            if sid and sid[1] in shapes:
+                solids.append((parent, *bodies[parent], shapes[sid[1]]))
+    # This route intentionally avoids the decorative arcade transforms.
+    # All listed solid bodies must be in root or Architecture for this check.
+    assert all('/' not in name or name.count('/') == 1 for name, *_ in solids)
+    route = [(0,24,0),(0,15,0),(7,15,0),(7,14,0),(15.5,14,0),(15.5,-14,0),(12,-14,0),(-2,-14,2.4),(-10,-14,2.4),(-10,-16,2.4),(-16,-16,2.4),(-16,-24,2.4)]
+    tested = 0
+    for start, end in zip(route, route[1:]):
+        length = math.dist(start, end)
+        for i in range(math.ceil(length / .12) + 1):
+            t = i / math.ceil(length / .12)
+            x,z,y = [a+(b-a)*t for a,b in zip(start,end)]
+            supported = False
+            for name, pos, rot, size in solids:
+                # Root-level consoles have the same world transform as their body.
+                if rot != (0,0,0):
+                    if name == 'Architecture/NorthRamp':
+                        supported |= -2.03 <= x <= 12.03 and abs(z+14) < 2.45 and abs(y-(12-x)*2.4/14) < .02
+                    continue
+                px,py,pz=pos; sx,sy,sz=size
+                if abs(x-px) < sx/2 and abs(z-pz) < sz/2 and abs(y-(py+sy/2)) < .03:
+                    supported = True
+                # Conservative rectangular body footprint, 0.3 m half-width.
+                if abs(x-px) < sx/2+.3 and abs(z-pz) < sz/2+.3 and py+sy/2 > y+.08 and py-sy/2 < y+1.7:
+                    raise AssertionError(f'Route blocked near {(x,y,z)} by {name}')
+            assert supported, f'Unsupported route point {(x,y,z)}'
+            tested += 1
+    print(f'ATRIUM layout: {tested} supported route samples; no axis-aligned blockers; {len(paths)} node paths valid')
+    print(f'Ramp: 14 m run, 2.4 m rise, {math.degrees(math.atan2(2.4,14)):.2f} degrees. Rotated rail clearance requires engine play test.')
+
+if __name__ == '__main__':
+    check()

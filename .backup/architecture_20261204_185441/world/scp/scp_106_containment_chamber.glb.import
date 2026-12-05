@@ -1,0 +1,102 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://dan1q473vf5xm"
+path="res://.godot/imported/scp_106_containment_chamber.glb-025aa77ac67f3d4a2c7c0b96b42fd685.scn"
+
+[deps]
+
+source_file="res://world/scp/scp_106_containment_chamber.glb"
+dest_files=["res://.godot/imported/scp_106_containment_chamber.glb-025aa77ac67f3d4a2c7c0b96b42fd685.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+nodes/apply_root_scale=true
+nodes/root_scale=0.001
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=true
+meshes/generate_lods=true
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=true
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"nodes": {
+"PATH:Sketchfab_model/untitled_fbx/RootNode/classname=brush/classname=brush_concretefloor_0": {
+"generate/physics": true
+},
+"PATH:Sketchfab_model/untitled_fbx/RootNode/classname=brush/classname=brush_controlpanel_0": {
+"generate/physics": true
+},
+"PATH:Sketchfab_model/untitled_fbx/RootNode/classname=brush/classname=brush_dirtymetal_0": {
+"generate/physics": true
+},
+"PATH:Sketchfab_model/untitled_fbx/RootNode/classname=brush/classname=brush_glass_0": {
+"generate/physics": true
+},
+"PATH:Sketchfab_model/untitled_fbx/RootNode/classname=brush/classname=brush_label106_0": {
+"generate/physics": true
+},
+"PATH:Sketchfab_model/untitled_fbx/RootNode/classname=brush/classname=brush_metal3_0": {
+"generate/physics": true
+},
+"PATH:Sketchfab_model/untitled_fbx/RootNode/classname=brush/classname=brush_metal_0": {
+"generate/physics": true
+},
+"PATH:Sketchfab_model/untitled_fbx/RootNode/classname=brush/classname=brush_metalpanels2_0": {
+"generate/physics": true
+},
+"PATH:Sketchfab_model/untitled_fbx/RootNode/classname=brush/classname=brush_metalpanels_0": {
+"generate/physics": true
+},
+"PATH:Sketchfab_model/untitled_fbx/RootNode/classname=brush/classname=brush_misc_0": {
+"generate/physics": true
+},
+"PATH:Sketchfab_model/untitled_fbx/RootNode/classname=brush/classname=brush_miscsigns2_0": {
+"generate/physics": true
+},
+"PATH:Sketchfab_model/untitled_fbx/RootNode/classname=brush/classname=brush_miscsigns_0": {
+"generate/physics": true
+},
+"PATH:Sketchfab_model/untitled_fbx/RootNode/classname=brush/classname=brush_tilefloor_0": {
+"generate/physics": true
+},
+"PATH:Sketchfab_model/untitled_fbx/RootNode/classname=brush/classname=brush_white_0": {
+"generate/physics": true
+},
+"PATH:Sketchfab_model/untitled_fbx/RootNode/classname=brush/classname=brush_whitewall_0": {
+"generate/physics": true
+},
+"PATH:Sketchfab_model/untitled_fbx/RootNode/classname=mesh/classname=mesh_elecbox_0": {
+"generate/physics": true
+},
+"PATH:Sketchfab_model/untitled_fbx/RootNode/classname=mesh/classname=mesh_flat_monitor_0": {
+"generate/physics": true
+},
+"PATH:Sketchfab_model/untitled_fbx/RootNode/classname=mesh/classname=mesh_keyboard_0": {
+"generate/physics": true
+},
+"PATH:Sketchfab_model/untitled_fbx/RootNode/classname=mesh/classname=mesh_officeseat_a_0": {
+"generate/physics": true
+}
+}
+}
+gltf/naming_version=2
+gltf/embedded_image_handling=1

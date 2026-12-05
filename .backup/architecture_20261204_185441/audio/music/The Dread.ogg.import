@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://b4tbnj52ur8mu"
+path="res://.godot/imported/The Dread.ogg-d92162fe1421cb612308cc07b3be2ddd.oggvorbisstr"
+
+[deps]
+
+source_file="res://audio/music/The Dread.ogg"
+dest_files=["res://.godot/imported/The Dread.ogg-d92162fe1421cb612308cc07b3be2ddd.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
